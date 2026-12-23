@@ -1,0 +1,17 @@
+# No interface name or MAC: binds to the first wired NIC that has link.
+[connection]
+id=sno-static
+type=ethernet
+autoconnect=true
+autoconnect-priority=10
+
+[ipv4]
+method=manual
+address1=@NODE_IP@/@PREFIX@,@GATEWAY@
+# The node is its own DNS server (dnsmasq, set up by the installer). This line is required:
+# the installer edits an existing nameserver entry and does nothing without one.
+dns=@NODE_IP@;
+dns-search=@CLUSTER_NAME@.@BASE_DOMAIN@;
+
+[ipv6]
+method=disabled

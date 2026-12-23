@@ -1,0 +1,5 @@
+apiVersion: v1beta1
+kind: AgentConfig
+metadata:
+  name: @CLUSTER_NAME@
+rendezvousIP: @NODE_IP@

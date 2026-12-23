@@ -1,0 +1,40 @@
+apiVersion: v1beta1
+kind: ApplianceConfig
+ocpRelease:
+  version: "@OCP_VERSION@"
+  channel: @OCP_CHANNEL@
+  cpuArchitecture: x86_64
+pullSecret: '@PULL_SECRET@'
+sshKey: '@SSH_KEY@'
+userCorePass: '@CORE_PASSWORD@'
+enableDefaultSources: false
+useDefaultSourceNames: true
+stopLocalRegistry: false
+# Run the build-time registry as a plain binary: nested containers can't start
+# under x86 emulation on Apple Silicon.
+imageRegistry:
+  useBinary: true
+# NVIDIA's certified bundles have no sigstore attachments; oc-mirror fails without this.
+disableSigstoreRegistries:
+  - registry.connect.redhat.com
+# Images in the 26.7.3 GPU bundle that a T4 demo never runs: driver branches
+# 580/610/615 (595 is the default) and standalone DCGM. Saves ~9 GB per payload copy.
+# Names are regexes. Digests from another GPU_VERSION won't match, which is harmless.
+blockedImages:
+  - name: "nvcr.io/nvidia/cloud-native/dcgm[:@]"
+  - name: nvcr.io/nvidia/driver@sha256:fbbd829db234885d6f0026ca6fb6369f6875b0b91fc5e98d7752f31aeab5e470
+  - name: nvcr.io/nvidia/driver@sha256:a35d05d5b984ad18713af957f87380ccbefd8f0bb5e6771fc7856e6a9e1d201f
+  - name: nvcr.io/nvidia/driver@sha256:54d5e96cd981acf4525dc1d0bcc4f27acde1fe199bb739dc7cf5923517db66b5
+operators:
+  - catalog: registry.redhat.io/redhat/redhat-operator-index:v@OCP_MINOR@
+    packages:
+      - name: nfd
+        channels:
+          - name: @NFD_CHANNEL@
+  - catalog: registry.redhat.io/redhat/certified-operator-index:v@OCP_MINOR@
+    packages:
+      - name: gpu-operator-certified
+        channels:
+          - name: @GPU_CHANNEL@
+            minVersion: @GPU_VERSION@
+            maxVersion: @GPU_VERSION@

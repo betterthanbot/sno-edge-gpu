@@ -1,0 +1,4 @@
+build/
+bin/
+pull-secret.json
+.DS_Store
