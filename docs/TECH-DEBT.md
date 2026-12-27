@@ -116,6 +116,7 @@ server's clock must never be **earlier** than the moment the ISO was built.
 |---|---|
 | **No backups** | None for the cluster (etcd), Postgres, Kafka or Redis. RAID protects against a broken disk, **not** against deleting something by mistake. |
 | **Storage is overbooked** | Local storage may promise up to 10 times the space that exists. A full disk can stop every service at once. |
+| **Storage is tied to the disk's hardware ID** | If the data disk is moved to another machine or RAID card, its ID can change and the server ignores it. Kafka, Postgres and Redis then hang at `ContainerCreating`. The data is still there. We hit this when changing the AWS machine type, and fixed it by registering the disk again with `lvmdevices --adddev`. A normal restart doesn't change the ID. |
 
 ## Are the images from the ISO ever deleted?
 
@@ -181,10 +182,8 @@ Check the disk on the server with `df -h /var`.
 ## Not proven yet
 
 - [ ] A real baremetal server or workstation: RAID, network cards, boot order
-- [ ] The GPU working by itself with the current ISO (it worked on an earlier one, after a manual fix)
 - [ ] Two GPUs in one server
 - [ ] A network without DHCP. AWS also hands out the address, so the ISO's fixed address isn't fully proven.
-- [ ] Data surviving a restart
 - [ ] Any upgrade
 - [ ] Any backup and restore
 - [ ] Starting after more than 30 days off

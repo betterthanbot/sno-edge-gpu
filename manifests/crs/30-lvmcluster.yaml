@@ -11,6 +11,8 @@ spec:
       - name: vg1
         default: true
         fstype: xfs
+        # Only use the disks found at install time. Otherwise any blank disk added later is claimed.
+        deviceDiscoveryPolicy: Static
         thinPoolConfig:
           name: thin-pool-1
           sizePercent: 90

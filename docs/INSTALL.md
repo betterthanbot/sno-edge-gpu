@@ -6,7 +6,7 @@ This turns one empty server into a working OpenShift, **without internet**. You 
 
 > **Warning: this erases the server.** Unplug every disk you want to keep.
 
-*Tested on AWS. Not yet tested on a baremetal server or workstation, or with an NVIDIA card on this version of the ISO.*
+*Tested on AWS, including with one NVIDIA T4 card. Not yet tested on a baremetal server or workstation.*
 
 ## 1. Get these things
 
@@ -200,6 +200,50 @@ You see the OpenShift page? **You did it!** Once the home page says the cluster 
 
 > **Leave the server on for at least 24 hours.** Its first certificates last only about a day and renew by themselves
 > while it runs. Going to switch it off for weeks? Read [this first](TECH-DEBT.md#certificates-and-switching-the-server-off).
+
+## 9. Prove it works without internet
+
+You can skip this step. It shows that the server is offline and that its software came from the ISO.
+
+In the OpenShift page, go to **Compute > Nodes**, click **sno**, then **Terminal**. Paste this first:
+
+```sh
+chroot /host
+export KUBECONFIG=/etc/kubernetes/static-pod-resources/kube-apiserver-certs/secrets/node-kubeconfigs/localhost.kubeconfig
+```
+
+**Check 1: can the server reach the internet?**
+
+```sh
+for u in https://google.com https://quay.io https://registry.redhat.io https://nvcr.io; do
+  curl -s -m 5 -o /dev/null $u && echo "$u REACHED" || echo "$u blocked"
+done
+```
+
+Every line must say `blocked`.
+
+**Check 2: does it have a login for Red Hat or NVIDIA downloads?**
+
+```sh
+oc get secret pull-secret -n openshift-config -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d | jq -c '.auths|keys'
+```
+
+It must say `[""]`. That means there is no real login, so it couldn't download Red Hat's protected software even with internet.
+
+**Check 3: where does it get its software?**
+
+```sh
+oc get imagedigestmirrorset -o jsonpath='{range .items[*].spec.imageDigestMirrors[*]}{.mirrors[0]}{"\n"}{end}' | cut -d/ -f1 | sort -u
+grep appliance /etc/hosts
+du -shL /var/lib/iri-registry
+```
+
+- The first line must be `registry.appliance.openshift.com:22625`, and nothing else.
+- The second line starts with `127.0.0.1`, which means "this same server".
+- The last line is the size of the software copied from the ISO, about 35 GB.
+
+**The best proof:** start with an empty server, connected only to a laptop with its Wi-Fi off. Install from the USB stick,
+take the stick out, restart the server, and open OpenShift again. The software can only have come from the stick.
 
 ## If something goes wrong
 
