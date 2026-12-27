@@ -8,7 +8,9 @@ pullSecret: '@PULL_SECRET@'
 sshKey: '@SSH_KEY@'
 userCorePass: '@CORE_PASSWORD@'
 enableDefaultSources: false
-useDefaultSourceNames: true
+# Must stay false. With the default names, OpenShift's marketplace operator can mistake our
+# catalogs for its own disabled online ones at startup and delete them.
+useDefaultSourceNames: false
 stopLocalRegistry: false
 # Run the build-time registry as a plain binary: nested containers can't start
 # under x86 emulation on Apple Silicon.
@@ -25,12 +27,23 @@ blockedImages:
   - name: nvcr.io/nvidia/driver@sha256:fbbd829db234885d6f0026ca6fb6369f6875b0b91fc5e98d7752f31aeab5e470
   - name: nvcr.io/nvidia/driver@sha256:a35d05d5b984ad18713af957f87380ccbefd8f0bb5e6771fc7856e6a9e1d201f
   - name: nvcr.io/nvidia/driver@sha256:54d5e96cd981acf4525dc1d0bcc4f27acde1fe199bb739dc7cf5923517db66b5
+# Images the catalogs don't list, so without these the services would fail offline.
+additionalImages:
+  - name: ghcr.io/cloudnative-pg/postgresql@sha256:9bcb0686d78d4e9cd31e704c30356364d705233284e88c30f219460edf2257bf
+  - name: registry.redhat.io/rhel9/redis-7@sha256:446f27e10887a576f038e7873124b5958530a6eb4269415bd6843b916c65ec83
+  - name: docker.io/nginx/nginx-ingress:@NGINX_IMAGE_TAG@
 operators:
   - catalog: registry.redhat.io/redhat/redhat-operator-index:v@OCP_MINOR@
     packages:
       - name: nfd
         channels:
           - name: @NFD_CHANNEL@
+      - name: lvms-operator
+        channels:
+          - name: @LVMS_CHANNEL@
+      - name: amq-streams
+        channels:
+          - name: @KAFKA_CHANNEL@
   - catalog: registry.redhat.io/redhat/certified-operator-index:v@OCP_MINOR@
     packages:
       - name: gpu-operator-certified
@@ -38,3 +51,11 @@ operators:
           - name: @GPU_CHANNEL@
             minVersion: @GPU_VERSION@
             maxVersion: @GPU_VERSION@
+      - name: cloudnative-pg
+        channels:
+          - name: @PG_CHANNEL@
+      - name: nginx-ingress-operator
+        channels:
+          - name: @NGINX_CHANNEL@
+            minVersion: @NGINX_VERSION@
+            maxVersion: @NGINX_VERSION@

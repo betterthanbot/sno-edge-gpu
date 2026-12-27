@@ -22,6 +22,6 @@ metadata:
 spec:
   name: gpu-operator-certified
   channel: "@GPU_CHANNEL@"
-  source: certified-operators
+  source: cs-certified-operator-index-v@OCP_MINOR_DASHED@
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic

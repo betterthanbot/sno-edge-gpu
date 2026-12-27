@@ -1,0 +1,17 @@
+# No deviceSelector: takes every blank disk present at install time (never the OS disk,
+# nor a disk that has partitions or a filesystem). Creates default StorageClass lvms-vg1.
+apiVersion: lvm.topolvm.io/v1alpha1
+kind: LVMCluster
+metadata:
+  name: lvmcluster
+  namespace: openshift-storage
+spec:
+  storage:
+    deviceClasses:
+      - name: vg1
+        default: true
+        fstype: xfs
+        thinPoolConfig:
+          name: thin-pool-1
+          sizePercent: 90
+          overprovisionRatio: 10

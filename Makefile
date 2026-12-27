@@ -30,7 +30,7 @@ BUILDER := $(PODMAN) run --rm --platform linux/amd64 --privileged --net=host
 
 # Fills in @VARS@. The pull secret is compacted to one line.
 RENDER = PS="$$(jq -c . pull-secret.json 2>/dev/null)" SSH="$$(cat $(SSH_KEY_FILE))" \
-  perl -pe 'BEGIN{%v=(PULL_SECRET=>$$ENV{PS},SSH_KEY=>$$ENV{SSH},OCP_VERSION=>"$(OCP_VERSION)",OCP_MINOR=>"$(OCP_MINOR)",OCP_CHANNEL=>"$(OCP_CHANNEL)",NFD_CHANNEL=>"$(NFD_CHANNEL)",GPU_CHANNEL=>"$(GPU_CHANNEL)",GPU_VERSION=>"$(GPU_VERSION)",CLUSTER_NAME=>"$(CLUSTER_NAME)",BASE_DOMAIN=>"$(BASE_DOMAIN)",NODE_IP=>"$(NODE_IP)",PREFIX=>"$(PREFIX)",SUBNET=>"$(SUBNET)",GATEWAY=>"$(GATEWAY)",CORE_PASSWORD=>q($(CORE_PASSWORD)))} s/\@([A-Z_]+)\@/exists $$v{$$1}?$$v{$$1}:die("unknown var $$1")/ge'
+  perl -pe 'BEGIN{%v=(PULL_SECRET=>$$ENV{PS},SSH_KEY=>$$ENV{SSH},OCP_VERSION=>"$(OCP_VERSION)",OCP_MINOR=>"$(OCP_MINOR)",OCP_MINOR_DASHED=>"$(subst .,-,$(OCP_MINOR))",OCP_CHANNEL=>"$(OCP_CHANNEL)",NFD_CHANNEL=>"$(NFD_CHANNEL)",GPU_CHANNEL=>"$(GPU_CHANNEL)",GPU_VERSION=>"$(GPU_VERSION)",LVMS_CHANNEL=>"$(LVMS_CHANNEL)",KAFKA_CHANNEL=>"$(KAFKA_CHANNEL)",PG_CHANNEL=>"$(PG_CHANNEL)",NGINX_CHANNEL=>"$(NGINX_CHANNEL)",NGINX_VERSION=>"$(NGINX_VERSION)",NGINX_IMAGE_TAG=>"$(NGINX_IMAGE_TAG)",REDIS_PASSWORD=>q($(REDIS_PASSWORD)),CLUSTER_NAME=>"$(CLUSTER_NAME)",BASE_DOMAIN=>"$(BASE_DOMAIN)",NODE_IP=>"$(NODE_IP)",PREFIX=>"$(PREFIX)",SUBNET=>"$(SUBNET)",GATEWAY=>"$(GATEWAY)",CORE_PASSWORD=>q($(CORE_PASSWORD)))} s/\@([A-Z_]+)\@/exists $$v{$$1}?$$v{$$1}:die("unknown var $$1")/ge'
 
 .PHONY: help versions vm check tools payload config iso usb hosts status clean distclean
 .DELETE_ON_ERROR:
@@ -72,7 +72,7 @@ $(ASSETS)/appliance.iso: templates/appliance-config.yaml $(wildcard manifests/*.
 	@rm -rf $(ASSETS)/openshift && mkdir -p $(ASSETS)/openshift/crs
 	@umask 077; $(RENDER) templates/appliance-config.yaml > $(ASSETS)/appliance-config.yaml
 	@# The builder caches mirrored images per OCP version only, so note when the image list changes.
-	@grep -vE '^(pullSecret|sshKey|userCorePass):' $(ASSETS)/appliance-config.yaml > $(ASSETS)/images.new
+	@grep -vE '^(#|(pullSecret|sshKey|userCorePass|useDefaultSourceNames):)' $(ASSETS)/appliance-config.yaml > $(ASSETS)/images.new
 	@for f in manifests/*.yaml manifests/crs/*.yaml; do $(RENDER) $$f > $(ASSETS)/openshift/$${f#manifests/} || exit 1; done
 	$(BUILDER) --pull newer -v $(ASSETS):/assets $(BUILDER_IMAGE) clean $$(cmp -s $(ASSETS)/images.new $(ASSETS)/images.built || echo --cache)
 	$(BUILDER) -v $(ASSETS):/assets $(BUILDER_IMAGE) build live-iso --log-level debug

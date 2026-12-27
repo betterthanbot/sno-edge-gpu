@@ -1,0 +1,31 @@
+# OpenShift's own router holds ports 80/443, so NGINX listens on the node's 30080/30443.
+# Use it from an Ingress with ingressClassName: nginx.
+apiVersion: charts.nginx.org/v1alpha1
+kind: NginxIngress
+metadata:
+  name: nginx
+  namespace: nginx-ingress
+spec:
+  controller:
+    image:
+      repository: docker.io/nginx/nginx-ingress
+      tag: "@NGINX_IMAGE_TAG@"
+      pullPolicy: IfNotPresent
+    serviceAccount:
+      name: nginx-ingress
+    ingressClass:
+      name: nginx
+      create: true
+      setAsDefaultIngress: false
+    service:
+      type: NodePort
+      httpPort:
+        enable: true
+        port: 80
+        targetPort: 80
+        nodePort: 30080
+      httpsPort:
+        enable: true
+        port: 443
+        targetPort: 443
+        nodePort: 30443
