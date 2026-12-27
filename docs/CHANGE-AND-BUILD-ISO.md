@@ -226,7 +226,7 @@ Pick the one that matches you.
 ### A. A normal server (easiest)
 
 1. Plug the USB stick into the server.
-2. Switch the server on and press the **boot menu** key again and again (**F11** on a Dell).
+2. Switch the server on and press the **boot menu** key again and again (often **F11** or **F12**; the start screen usually shows it).
 3. Choose the USB stick from the list. Choose the one that says **UEFI** if there are two.
 
 Use this one-time menu instead of changing the boot order for good. After the install, the server must start

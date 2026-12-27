@@ -11,7 +11,7 @@ Items marked (untested) come from documentation or experience and were not tried
 1. **Switching the server off can lock it out**, from about one day after a new install, or about 30 days later on.
    It is recoverable. [See below](#certificates-and-switching-the-server-off).
 2. **There is no simple upgrade or security patching.** Every change means building and carrying in new media.
-3. **There are no backups.** One failed server means everything on it is gone.
+3. **There are no backups.** Data that is deleted or damaged can't be brought back.
 4. **The clock drifts.** There is no time server, and certificates depend on the clock.
 5. **Anything not on the ISO can't be used.** That includes any new app, version or operator.
 
@@ -110,16 +110,41 @@ server's clock must never be **earlier** than the moment the ISO was built.
 | **No image registry for users** | OpenShift's internal registry is off, so building images on the cluster doesn't work. | Give it a volume and switch it on |
 | **Remote support is hard** | No internet means no telemetry and no remote help. | Agree how to get diagnostic files off site |
 
-## One server means one of everything
+## Data and storage
 
 | Debt | What it means |
 |---|---|
-| **No failover** | Any restart, upgrade or hardware fault stops everything. |
-| **One copy of each service** | One Kafka broker, one Postgres, one Redis. |
 | **No backups** | None for the cluster (etcd), Postgres, Kafka or Redis. RAID protects against a broken disk, **not** against deleting something by mistake. |
-| **The registry is on the same server** | If that disk area is damaged, images can't be loaded again without the ISO. |
 | **Storage is overbooked** | Local storage may promise up to 10 times the space that exists. A full disk can stop every service at once. |
-| **Volumes are tied to this server** | Data can't move to another machine by itself. |
+
+## Are the images from the ISO ever deleted?
+
+**Not the copy that matters.** The server keeps every image twice on its own disk:
+
+| Copy | Where | Size here | Deleted automatically? |
+|---|---|---|---|
+| **The baked images** (built-in registry) | `/var/lib/iri-registry` | 35 GB | **No.** OpenShift doesn't manage this folder. |
+| The working copy | `/var/lib/containers` | 21 GB | **Sometimes**, see below |
+
+- **Disk getting full:** when the disk is more than **85%** full, OpenShift deletes working copies that no container is
+  using, oldest use first, until it is back to 80%.
+- **Old or "stale" images:** never deleted because of their age. That feature is off (`imageMaximumGCAge: 0s`).
+- **After a deletion:** the next time the image is needed, the server loads it again from the baked copy. No internet or
+  ISO needed. We checked all 103 images on a test server with the ISO removed: every one could be loaded again.
+
+**What can still go wrong**
+
+- Images that did **not** come from the ISO, for example loaded by hand from a USB stick, have no baked copy. Once deleted,
+  they are gone. Put them on the ISO instead.
+- If the disk stays full, OpenShift also starts stopping apps. Deleting images won't help enough, because the baked copy
+  stays.
+- Never delete `/var/lib/iri-registry` to free up space.
+
+**Can it be changed?** Yes, but it is rarely worth it. Using a 250 GB or bigger disk for OpenShift is the simpler fix.
+The limits are set with a `KubeletConfig` (`imageGCHighThresholdPercent` and `imageGCLowThresholdPercent`), and a
+`PinnedImageSet` protects chosen images from deletion. Applying them can restart the server. (untested here)
+
+Check the disk on the server with `df -h /var`.
 
 ## Clock and names
 
@@ -155,7 +180,7 @@ server's clock must never be **earlier** than the moment the ISO was built.
 
 ## Not proven yet
 
-- [ ] A real Dell server: RAID, network cards, boot order
+- [ ] A real baremetal server or workstation: RAID, network cards, boot order
 - [ ] The GPU working by itself with the current ISO (it worked on an earlier one, after a manual fix)
 - [ ] Two GPUs in one server
 - [ ] A network without DHCP. AWS also hands out the address, so the ISO's fixed address isn't fully proven.

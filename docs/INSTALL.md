@@ -6,7 +6,7 @@ This turns one empty server into a working OpenShift, **without internet**. You 
 
 > **Warning: this erases the server.** Unplug every disk you want to keep.
 
-*Tested on AWS. Not yet tested on a Dell server or with an NVIDIA card on this version of the ISO.*
+*Tested on AWS. Not yet tested on a baremetal server or workstation, or with an NVIDIA card on this version of the ISO.*
 
 ## 1. Get these things
 
@@ -82,8 +82,8 @@ Copying the file onto the stick does **not** work. It has to be *written*. **Thi
 
 ## 4. Get the server ready
 
-1. Plug **one** network cable from the server to the laptop. Don't use the port marked iDRAC or management.
-2. Switch the server on and open its settings (**F2** on a Dell). Set:
+1. Plug **one** network cable from the server to the laptop. Don't use a port marked management.
+2. Switch the server on and open its settings (often **F2** or **Del**; the start screen usually shows it). Set:
    - Boot mode: **UEFI**
    - Secure Boot: **Off**
    - Clock: the correct time in **UTC** (search the web for "UTC time now")
@@ -98,7 +98,7 @@ Pick the one that matches you.
 ### A. A normal server (easiest)
 
 1. Plug the USB stick into the server.
-2. Switch the server on and press the **boot menu** key again and again (**F11** on a Dell).
+2. Switch the server on and press the **boot menu** key again and again (often **F11** or **F12**; the start screen usually shows it).
 3. Choose the USB stick from the list. Choose the one that says **UEFI** if there are two.
 
 Use this one-time menu instead of changing the boot order for good. After the install, the server must start
