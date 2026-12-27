@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: postgres
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  targetNamespaces:
+    - postgres
+---
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: cloudnative-pg
+  namespace: postgres
+spec:
+  name: cloudnative-pg
+  channel: "@PG_CHANNEL@"
+  source: cs-certified-operator-index-v@OCP_MINOR_DASHED@
+  sourceNamespace: openshift-marketplace
+  installPlanApproval: Automatic

@@ -10,3 +10,5 @@ SSH_KEY_FILE := $(HOME)/.ssh/id_rsa.pub
 # Console password for user "core" (demo only). Baked into the payload ISO: after changing
 # it, run `touch templates/appliance-config.yaml` before `make iso`.
 CORE_PASSWORD := redhat
+# Redis password (demo only). Like CORE_PASSWORD it is baked into the payload ISO.
+REDIS_PASSWORD := redis-demo

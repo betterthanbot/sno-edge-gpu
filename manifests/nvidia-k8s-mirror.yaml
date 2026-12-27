@@ -1,0 +1,12 @@
+# The generated mirror config has only a by-tag rule for nvcr.io/nvidia/k8s. Being the most
+# specific match, it hides the by-digest rule for nvcr.io/nvidia, so container-toolkit and
+# dcgm-exporter (requested by digest) would be pulled from the internet and fail offline.
+apiVersion: config.openshift.io/v1
+kind: ImageDigestMirrorSet
+metadata:
+  name: nvidia-k8s-digest
+spec:
+  imageDigestMirrors:
+    - source: nvcr.io/nvidia/k8s
+      mirrors:
+        - registry.appliance.openshift.com:22625/nvidia/k8s
