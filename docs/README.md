@@ -1,17 +1,17 @@
 # OpenShift on one server, without internet
 
-One USB stick turns one empty server into a working OpenShift with GPU support, storage, Kafka, Postgres, Redis and
-Nginx. No internet and no separate mirror registry needed. **Proof of concept, not for production.**
+Single Node OpenShift with GPU support, storage, Kafka, Postgres, Redis and Nginx, installed from one ISO. No internet and
+no separate mirror registry needed. **Proof of concept, not for production.**
 
-![Pack with internet, carry on a USB stick, install and run without internet](images/overview.svg)
+![Build with internet, transfer the ISO, install and run without internet](images/overview.svg)
 
-| I want to... | Read this |
+| Guide | Content |
 |---|---|
-| Understand it in 2 minutes, with pictures | [The big picture](ARCHITECTURE.md) |
-| Just get the steps | [Quick start](QUICKSTART.md) |
-| Install it, with every step explained | [Install guide](INSTALL.md) |
-| Install it with a Windows laptop | [Windows guide](WINDOWS.md) |
-| Install 2 or more servers | [Many servers](MANY-SERVERS.md) |
-| Add or remove operators and build my own ISO | [Change and build the ISO](CHANGE-AND-BUILD-ISO.md) |
-| Know what every file and command does | [How it works](HOW-IT-WORKS.md) |
-| Know the limits, and what happens when the server is off for weeks | [Tech debt and known limits](TECH-DEBT.md) |
+| [Architecture overview](ARCHITECTURE.md) | Design, timeline, components and status |
+| [Quick start](QUICKSTART.md) | Condensed build and install steps |
+| [Install guide](INSTALL.md) | Full install: USB, RHEL, AWS or iDRAC virtual DVD |
+| [Windows guide](WINDOWS.md) | Installing from a Windows laptop |
+| [Many servers](MANY-SERVERS.md) | Installing several servers from one ISO |
+| [Change and build the ISO](CHANGE-AND-BUILD-ISO.md) | Adding or removing operators, building the ISO |
+| [How it works](HOW-IT-WORKS.md) | Reference for every file, setting and build step |
+| [Tech debt and known limits](TECH-DEBT.md) | Limitations, certificates, long shutdowns |

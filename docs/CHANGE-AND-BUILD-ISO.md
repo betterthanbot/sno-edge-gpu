@@ -17,45 +17,9 @@ can't be downloaded later.
 
 ## 2. Check the IP addresses
 
-An IP address is like a house number for a computer. Every computer needs a **different** one.
-
-| Who | Address | Where it comes from |
-|---|---|---|
-| The server | `192.168.50.10` | `NODE_IP` in `site.mk`. **It is baked into the ISO.** |
-| Your laptop | `192.168.50.20` | You type it in yourself (after the install) |
-| Network size (subnet) | `192.168.50.0/24`, also written `255.255.255.0` | `SUBNET` and `PREFIX` in `site.mk` |
-| Gateway | `192.168.50.1` | `GATEWAY` in `site.mk`. Nothing has to answer there. |
-
-**Which addresses should I use?**
-
-- **Only the laptop is plugged into the server:** use the ones above. Change nothing.
-- **The server joins an office network:** ask the network team these three questions, and build the ISO
-  with their answers (below):
-  1. "Can I have one free, fixed IP address for a server?" → `NODE_IP`
-  2. "What is the subnet?" (looks like `10.1.2.0/24`) → `SUBNET`, and the number after `/` is `PREFIX`
-  3. "What is the gateway?" → `GATEWAY`
-
-**Which address is inside my ISO?** Open the file called `hosts` that sits next to the ISO. The number at
-the start of the line is the server's address:
-
-```sh
-cat hosts
-```
-
-**What is my laptop's address right now?**
-
-| Laptop | Type this | Look for |
-|---|---|---|
-| Linux | `ip -br addr` | the line of your network cable |
-| Mac | `ifconfig \| grep "inet "` | a line with `192.168.50.` |
-| Windows | `ipconfig` | "IPv4 Address" under Ethernet |
-
-**Is the server's address free?** Before the server is switched on, run `ping 192.168.50.10`. **No** answer is
-good. If something answers, another machine already uses that address: pick a different one.
-
-**Is the server there?** After the install has started, run the same `ping`. Now it **should** answer.
-
-**What address does the server think it has?** On the server itself (user `core`): `ip -br addr`.
+The server's address is fixed in the ISO. The defaults suit a direct cable between laptop and server. To join an existing
+network, get a free address, the subnet and the gateway from the network team. More detail:
+[IP addresses in the install guide](INSTALL.md#2-check-the-ip-addresses).
 
 **To change the addresses,** edit these lines in `site.mk` before you build. All four must fit together:
 
@@ -220,80 +184,9 @@ Everything is in `build/4.22.27/out/`. Keep the 4 files together:
 
 ## 8. Start the server from the ISO
 
-The ISO is a complete installer. You do **not** need to install RHEL or anything else first.
-Pick the one that matches you.
+See [step 5 of the install guide](INSTALL.md#5-start-the-server-from-the-iso): USB stick, existing RHEL, AWS, or iDRAC virtual DVD.
 
-### A. A normal server (easiest)
-
-1. Plug the USB stick into the server.
-2. Switch the server on and press the **boot menu** key again and again (often **F11** or **F12**; the start screen usually shows it).
-3. Choose the USB stick from the list. Choose the one that says **UEFI** if there are two.
-
-Use this one-time menu instead of changing the boot order for good. After the install, the server must start
-from its own disk, not from the USB stick.
-
-### B. The server is already running RHEL
-
-RHEL is only used to start the USB stick. **The install can erase RHEL and everything on that disk.**
-
-1. Copy the ISO to the RHEL machine and plug in an empty USB stick (64 GB).
-2. Find the stick's name. It is the one with `usb` in the TRAN column, for example `sdb`:
-
-   ```sh
-   lsblk -o NAME,SIZE,TRAN,MODEL
-   ```
-
-3. Write the ISO to the stick. **This erases the stick. The wrong name erases the wrong disk.**
-
-   ```sh
-   sudo dd if=sno-4.22.27.iso of=/dev/sdX bs=4M status=progress conv=fsync
-   ```
-
-4. Reboot, press the boot menu key, and choose the stick (same as A). If you can't reach the keyboard, tell
-   the server to use the stick for the next start only:
-
-   ```sh
-   sudo efibootmgr                      # find the USB line, for example Boot0003
-   sudo efibootmgr --bootnext 0003
-   sudo reboot
-   ```
-
-You can't write the ISO onto the disk RHEL is running from. If you use a second internal disk instead of a
-USB stick, it must be **smaller than 100 GB**. The installer may otherwise choose it as the place to install
-OpenShift, and fail.
-
-### C. A cloud machine (AWS EC2)
-
-A cloud machine has no USB port, so you give it the ISO as a disk.
-
-1. From any running Linux machine in the same zone, attach a new **60 GB** disk and write the ISO to it with the
-   `dd` command from B. Then detach it.
-   The disk must be bigger than the ISO but **smaller than 100 GB**.
-2. Create the machine for OpenShift with any Linux image. Its private IP must be the server address from the
-   table above. Choose a type with at least 8 CPUs and 32 GB RAM, UEFI boot, and **no built-in temporary
-   disk** (`m6i.2xlarge` works).
-3. **Stop** it. Detach its disk. Then attach, in this order:
-
-   | Disk | Attach as |
-   |---|---|
-   | The ISO disk | `/dev/xvda` (the boot disk; use the machine's own root device name) |
-   | A blank disk, 250 GB | `/dev/sdf` |
-   | A second blank disk, 200 GB | `/dev/sdg` |
-
-   ```sh
-   aws ec2 stop-instances   --instance-ids <machine>
-   aws ec2 detach-volume    --volume-id <its old disk>
-   aws ec2 attach-volume    --volume-id <ISO disk>   --instance-id <machine> --device /dev/xvda
-   aws ec2 attach-volume    --volume-id <blank 250>  --instance-id <machine> --device /dev/sdf
-   aws ec2 attach-volume    --volume-id <blank 200>  --instance-id <machine> --device /dev/sdg
-   aws ec2 start-instances  --instance-ids <machine>
-   ```
-
-4. It installs and restarts from its new disk by itself. In our tests nothing had to be swapped.
-5. Before you remove the ISO disk later, stop the machine and attach the disk that holds OpenShift as
-   `/dev/xvda`. AWS won't start a machine without a boot disk.
-
-## 9. Test it before you trust it
+## 9. Verify the new ISO
 
 Install the new ISO on a test machine first. When it is done, connect your laptop as in
 [INSTALL.md](INSTALL.md), step 7, and run this in the repository folder:

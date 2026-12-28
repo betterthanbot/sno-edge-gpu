@@ -1,15 +1,15 @@
 # Install many servers
 
-One ISO always makes the **same** server: same name, same IP address, same password. Two of them on one network clash,
-like two houses with the same number. Here are three ways to handle, for example, 10 servers.
+One ISO always makes the **same** server: same name, same IP address, same password. Two of them on one network
+conflict. There are three ways to install several servers.
 
-| | Way 1: one cable at a time | Way 2: one ISO + a tiny file per server | Way 3: a router per server |
+| | Way 1: one cable at a time | Way 2: one ISO + a small file per server | Way 3: a router per server |
 |---|---|---|---|
 | ISOs to carry | 1 | 1, plus 2 MB per server | 1 |
 | All servers on one network | No | **Yes** | Yes, behind their routers |
 | Own IP address and password per server | No | **Yes** | IP yes, password **no** |
-| Extra hardware | None | A normal switch | 10 small routers |
-| Choose it when | They are never connected together | **Almost always** | You can't make the tiny files |
+| Extra hardware | None | A normal switch | One small router per server |
+| Choose it when | They are never connected together | **Almost always** | You can't make the small files |
 
 **About the names:** your laptop uses `api.sno.edge.lab` and `*.apps.sno.edge.lab`. The name `api-int.sno.edge.lab` is only
 used by the server to talk to itself, so you never need to open it.
@@ -19,7 +19,7 @@ used by the server to talk to itself, so you never need to open it.
 Install all servers from the same USB stick. To use one, plug your laptop into **that** server. The address, the web page
 and the password are the same for all of them. Never connect two of them to the same switch.
 
-## Way 2: one ISO and a tiny file per server (recommended)
+## Way 2: one ISO and a small file per server (recommended)
 
 Only a very small part of the ISO is different per server: the address, the password and the certificates. We compared two
 finished ISOs, and 44 KB of the 38 GB was different. So build the big part once and swap the small part.
@@ -44,7 +44,7 @@ ls build/servers/*
 ```
 
 You get **one** ISO and a folder per server with `server.bin`, `hosts`, `kubeconfig` and `kubeadmin-password`.
-Write the number and address on a sticker on each server.
+Label each server with its number and address.
 
 > **They belong together.** A `server.bin` only fits the ISO it was made with. Made a new ISO after changing operators?
 > Make all the `server.bin` files again.
@@ -95,7 +95,7 @@ oc --kubeconfig server02/kubeconfig --server=https://192.168.50.12:6443 --tls-se
 
 **Want a different web address per server instead?** Add `CLUSTER_NAME=sno$i` to the `make iso` line. The pages become
 `...apps.sno1.edge.lab`, `...apps.sno2.edge.lab` and so on. Then all `hosts` lines can stay in your laptop together and you
-need no tricks. This is the better choice if people will use these servers for longer.
+need no address mapping. Prefer this for servers that stay in use.
 
 ## Way 3: a router per server
 

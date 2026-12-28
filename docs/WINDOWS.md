@@ -1,17 +1,17 @@
 # Install from a Windows laptop
 
-Use this if your laptop runs Windows. You don't need any scripts from this repository, only the **`out` folder**
+Installing from a Windows laptop requires only the **`out` folder**, no scripts from this repository
 (4 files: `sno-4.22.27.iso`, `hosts`, `kubeconfig`, `kubeadmin-password`).
 
 *The Windows steps have not been tested on a real Windows laptop yet.*
 
 > **Warning: installing erases the server.** Unplug every disk you want to keep.
 
-**Which one are you?**
+**Choose a method**
 
-- The server is **empty**, or you can stand in front of it: do [A](#a-windows-laptop-to-an-empty-server). This also works
-  if RHEL is on the server, and it is the easiest way.
-- The server **runs RHEL** and you want to do it over the network: do [B](#b-windows-laptop-to-a-server-that-runs-rhel).
+- [A. USB stick](#a-windows-laptop-to-an-empty-server): for any server you have physical access to
+- [B. Through RHEL](#b-windows-laptop-to-a-server-that-runs-rhel): the server already runs RHEL
+- [iDRAC virtual DVD](INSTALL.md#d-remote-idrac-virtual-dvd): remote, no USB stick
 
 **Before you start**
 
@@ -21,8 +21,7 @@ Use this if your laptop runs Windows. You don't need any scripts from this repos
 
 ## Give your laptop a fixed (static) IP address
 
-Normally a router gives your laptop an address. On a single cable to the server **there is no router**, so you must type
-the address in yourself. Always use a fixed address for this.
+There is no DHCP on a direct connection to the server, so the laptop needs a static address.
 
 | | Address |
 |---|---|
@@ -30,8 +29,6 @@ the address in yourself. Always use a fixed address for this.
 | Your laptop | `192.168.50.20` |
 | Subnet mask | `255.255.255.0` |
 | Gateway and DNS | **leave empty** |
-
-The first three numbers must be the same on both. The last number must be **different**.
 
 1. Plug the network cable from the laptop into the server.
 2. Press Start, type `PowerShell`, right-click it and choose **Run as administrator**.
@@ -53,7 +50,7 @@ The first three numbers must be the same on both. The last number must be **diff
    ipconfig
    ```
 
-**When you are finished with the server,** go back to normal, or your office network may not work on this cable:
+**Afterwards,** switch the adapter back to DHCP:
 
 ```powershell
 netsh interface ipv4 set address name="Ethernet" dhcp
@@ -64,7 +61,7 @@ netsh interface ipv4 set address name="Ethernet" dhcp
 1. Put a **64 GB USB stick** in the laptop. **It will be erased.**
 2. Open [Rufus](https://rufus.ie). Choose the stick, choose `sno-4.22.27.iso`, and press **Start**.
 3. When it asks, choose **DD Image** mode. The other mode does not work.
-4. Windows may then say the stick must be formatted. Choose **Cancel**. The stick is fine.
+4. Windows may then say the stick must be formatted. Choose **Cancel**.
 5. Get the server ready and start it from the stick: [steps 4 and 5A of the install guide](INSTALL.md#4-get-the-server-ready).
 6. Wait 1 to 2 hours, then [open OpenShift](#open-openshift).
 
@@ -105,7 +102,7 @@ RHEL is only used to write the USB stick and restart. **The install can erase RH
 
 ## Open OpenShift
 
-1. Teach Windows the server's name. In PowerShell **as administrator**, go to the `out` folder with `cd`, then:
+1. Add the server's names to the hosts file. In PowerShell **as administrator**, go to the `out` folder with `cd`, then:
 
    ```powershell
    Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" ("`r`n" + (Get-Content .\hosts -Raw))
@@ -144,7 +141,7 @@ $env:KUBECONFIG = "$pwd\kubeconfig"
 ## Building the ISO on Windows
 
 Build it on a Mac or a Linux computer and copy the `out` folder to the Windows laptop. The build doesn't run in PowerShell.
-It may work inside WSL2 (Linux inside Windows), but nobody has tried it.
+It may work inside WSL2 (Linux inside Windows), but this is untested.
 
 ## If something goes wrong
 

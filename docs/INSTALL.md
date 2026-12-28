@@ -1,8 +1,6 @@
 # Install OpenShift on a server
 
-This turns one empty server into a working OpenShift, **without internet**. You don't need to know OpenShift.
-
-**Time:** plan 2 hours. Most of it is waiting.
+Installs Single Node OpenShift from the ISO, **without internet**. Plan 1 to 2 hours, mostly unattended.
 
 > **Warning: this erases the server.** Unplug every disk you want to keep.
 
@@ -10,12 +8,12 @@ This turns one empty server into a working OpenShift, **without internet**. You 
 
 *Tested on AWS, including with one NVIDIA T4 card. Not yet tested on a baremetal server or workstation.*
 
-## 1. Get these things
+## 1. Requirements
 
 - [ ] The **server**: at least 8 CPU cores and 32 GB of memory
 - [ ] **Two empty disks** in it, 250 GB or bigger: one for OpenShift, one for your data
       (with a RAID card, make two RAID volumes)
-- [ ] A **64 GB USB stick**
+- [ ] A **64 GB USB stick**, or iDRAC with virtual media ([5D](#d-remote-idrac-virtual-dvd))
 - [ ] A **laptop** and **one network cable**
 - [ ] The **`out` folder** from whoever built the ISO. It has 4 files that belong together:
       `sno-4.22.27.iso`, `hosts`, `kubeconfig`, `kubeadmin-password`
@@ -23,8 +21,6 @@ This turns one empty server into a working OpenShift, **without internet**. You 
 No `out` folder yet? Build it first: [CHANGE-AND-BUILD-ISO.md](CHANGE-AND-BUILD-ISO.md).
 
 ## 2. Check the IP addresses
-
-An IP address is like a house number for a computer. Every computer needs a **different** one.
 
 | Who | Address | Where it comes from |
 |---|---|---|
@@ -66,7 +62,8 @@ good. If something answers, another machine already uses that address: pick a di
 
 ## 3. Put the ISO on the USB stick
 
-Copying the file onto the stick does **not** work. It has to be *written*. **This erases the stick.**
+Write the ISO as a raw image; copying the file isn't enough. **This erases the stick.**
+Installing through iDRAC? Skip this step.
 
 - **Windows:** open [Rufus](https://rufus.ie), choose the stick and the ISO, press Start, and pick **DD Image** mode.
 - **Linux:** find the stick with `lsblk -o NAME,SIZE,TRAN,MODEL` (it says `usb`), then:
@@ -94,10 +91,14 @@ Copying the file onto the stick does **not** work. It has to be *written*. **Thi
 
 ## 5. Start the server from the ISO
 
-The ISO is a complete installer. You do **not** need to install RHEL or anything else first.
-Pick the one that matches you.
+No operating system is needed on the server beforehand. Choose one:
 
-### A. A normal server (easiest)
+- [A. USB stick](#a-usb-stick)
+- [B. The server is already running RHEL](#b-the-server-is-already-running-rhel)
+- [C. A cloud machine (AWS EC2)](#c-a-cloud-machine-aws-ec2)
+- [D. Remote: iDRAC virtual DVD](#d-remote-idrac-virtual-dvd)
+
+### A. USB stick
 
 1. Plug the USB stick into the server.
 2. Switch the server on and press the **boot menu** key again and again (often **F11** or **F12**; the start screen usually shows it).
@@ -167,17 +168,50 @@ A cloud machine has no USB port, so you give it the ISO as a disk.
 5. Before you remove the ISO disk later, stop the machine and attach the disk that holds OpenShift as
    `/dev/xvda`. AWS won't start a machine without a boot disk.
 
+### D. Remote: iDRAC virtual DVD
+
+iDRAC presents the ISO on your laptop to the server as a DVD drive, so no USB stick is needed. *Not tested yet: have a
+USB stick as a fallback.*
+
+**Requirements**
+
+- iDRAC license **Enterprise** or higher
+- Network connections from the server for **both** the iDRAC port and **one** normal network port. Without a link on the
+  normal port the install doesn't start. A small switch can connect both to the laptop
+- An address on the laptop in the iDRAC network, plus `192.168.50.20` for OpenShift. Alternatively, set iDRAC to a free
+  address in the same network, for example `192.168.50.5`
+- *OS to iDRAC Pass-through* switched **off** in the iDRAC settings. It can appear as an extra network card and take the
+  server's IP address
+
+**Steps**
+
+1. Finish [step 4](#4-get-the-server-ready): UEFI on, Secure Boot off, clock in UTC.
+2. Open `https://<iDRAC address>` in a browser, log in, and start the **Virtual Console**.
+3. Select **Virtual Media > Connect Virtual Media**.
+4. Under **Map CD/DVD**, choose `sno-4.22.27.iso` and select **Map Device**.
+5. Select **Boot > Virtual CD/DVD/ISO** and confirm. This applies to the next start only.
+6. Select **Power > Reset System** (or **Power On System**).
+7. Follow the install in the Virtual Console. Keep the laptop awake and the console window open until the cluster is
+   healthy: the server reads from the laptop throughout.
+8. Select **Virtual Media > Disconnect Virtual Media**.
+
+Menu names differ slightly between iDRAC versions.
+
+| Problem | Solution |
+|---|---|
+| The installer starts again after the restart | Disconnect the virtual DVD and boot from the internal disk |
+| The server starts an older ISO | iDRAC kept the previous session. Restart iDRAC and map the ISO again |
+| The install is very slow | The ISO is 38 GB: at 100 Mbit/s, one full read takes about 50 minutes. Use a 1 Gbit/s wired connection, or a USB stick |
+
 ## 6. Wait
 
-The server installs by itself. It restarts once. Leave the USB stick in and **don't switch it off**.
-Red messages and timeouts on the screen are normal during this time.
-
-Go and do something else for an hour or two.
+The install is unattended and takes 1 to 2 hours, including one restart. Keep the install media connected and the server
+powered on. Errors and timeouts on the screen are expected during this time.
 
 ## 7. Connect your laptop
 
-Always give the laptop a **fixed (static) IP address** here. On a direct cable there is no router to hand one out. If the
-server is on an office network instead, ask the network team for a second fixed address for your laptop.
+Use a **static IP address** on the laptop: there is no DHCP on a direct connection. If the server is on an office network,
+request a second fixed address for the laptop.
 
 1. Turn off Wi-Fi. Give the cable connection a fixed address:
    - **Windows:** Settings > Network > Ethernet > IP assignment > Edit > Manual > IPv4
@@ -189,7 +223,7 @@ server is on an office network instead, ask the network team for a second fixed 
 
 2. Check that the server answers: `ping 192.168.50.10`
 
-3. Teach the laptop the server's name. In the `out` folder:
+3. Add the server's names to the laptop's hosts file. In the `out` folder:
    - **Mac or Linux:** `sudo sh -c 'cat hosts >> /etc/hosts'`
    - **Windows:** open Notepad **as administrator**, open `C:\Windows\System32\drivers\etc\hosts`, and paste the line
      from the `hosts` file at the bottom. Save.
@@ -201,14 +235,14 @@ server is on an office network instead, ask the network team for a second fixed 
    It may ask twice.
 3. User name: `kubeadmin`. Password: the text inside the file `kubeadmin-password`.
 
-You see the OpenShift page? **You did it!** Once the home page says the cluster is healthy, take the USB stick out.
+When the overview page reports the cluster as healthy, remove the USB stick or disconnect the virtual DVD.
 
 > **Leave the server on for at least 24 hours.** Its first certificates last only about a day and renew by themselves
 > while it runs. Going to switch it off for weeks? Read [this first](TECH-DEBT.md#certificates-and-switching-the-server-off).
 
 ## 9. Prove it works without internet
 
-You can skip this step. It shows that the server is offline and that its software came from the ISO.
+Optional. Verifies that the server is offline and that all images came from the ISO.
 
 In the OpenShift page, go to **Compute > Nodes**, click **sno**, then **Terminal**. Paste this first:
 
@@ -247,8 +281,8 @@ du -shL /var/lib/iri-registry
 - The second line starts with `127.0.0.1`, which means "this same server".
 - The last line is the size of the software copied from the ISO, about 35 GB.
 
-**The best proof:** start with an empty server, connected only to a laptop with its Wi-Fi off. Install from the USB stick,
-take the stick out, restart the server, and open OpenShift again. The software can only have come from the stick.
+**Full demonstration:** start with an empty server, connected only to a laptop with its Wi-Fi off. Install from the USB stick,
+take the stick out, restart the server, and open OpenShift again. The ISO is then the only possible source.
 
 ## If something goes wrong
 

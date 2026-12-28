@@ -1,80 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="What the server does from power on to ready">
 <rect width="1280" height="560" fill="#ffffff"/>
-<text x="40" y="48" font-size="28" fill="#0f172a" font-weight="bold" text-anchor="start">What the server does, minute by minute</text>
-<text x="40" y="78" font-size="17" fill="#475569" font-weight="normal" text-anchor="start">Times from our cloud test. A real server with a USB stick will be slower: plan 1 to 2 hours.</text>
+<text x="40" y="48" font-size="28" fill="#0f172a" font-weight="bold" text-anchor="start">Installation timeline</text>
+<text x="40" y="78" font-size="17" fill="#475569" font-weight="normal" text-anchor="start">Measured on AWS. USB or virtual media will be slower: plan 1 to 2 hours.</text>
 <path d="M60 130H1225" stroke="#94a3b8" stroke-width="4"/>
 <circle cx="133.0" cy="130" r="11" fill="#d97706" stroke="#fff" stroke-width="3"/>
 <text x="133.0" y="170" font-size="20" fill="#d97706" font-weight="bold" text-anchor="middle">0 min</text>
 <rect x="40.0" y="186" width="186" height="286" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-<text x="133.0" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Wakes up</text>
-<text x="133.0" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Starts from the</text>
-<text x="133.0" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">stick. Nothing on</text>
-<text x="133.0" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">the disk is used.</text>
+<text x="133.0" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Boot</text>
+<text x="133.0" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">CoreOS runs in</text>
+<text x="133.0" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">memory from the ISO</text>
+<text x="133.0" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">and starts the</text>
+<text x="133.0" y="309" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">built-in registry.</text>
 <path d="M56.0 350H210.0" stroke="#d97706" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="133.0" y="378" font-size="12" fill="#d97706" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
-<text x="133.0" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Text scrolling</text>
-<text x="133.0" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">on the screen</text>
+<text x="133.0" y="378" font-size="12" fill="#d97706" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
+<text x="133.0" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Console output</text>
 <circle cx="335.8" cy="130" r="11" fill="#d97706" stroke="#fff" stroke-width="3"/>
 <text x="335.8" y="170" font-size="20" fill="#d97706" font-weight="bold" text-anchor="middle">3 min</text>
 <rect x="242.8" y="186" width="186" height="286" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-<text x="335.8" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Installs</text>
-<text x="335.8" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Checks itself, then</text>
-<text x="335.8" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">copies the system</text>
-<text x="335.8" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">and all programs</text>
-<text x="335.8" y="309" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">to its own disk.</text>
+<text x="335.8" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Install</text>
+<text x="335.8" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Validates hardware,</text>
+<text x="335.8" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">then writes CoreOS</text>
+<text x="335.8" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">and the registry</text>
+<text x="335.8" y="309" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">to the disk.</text>
 <path d="M258.8 350H412.8" stroke="#d97706" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="335.8" y="378" font-size="12" fill="#d97706" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
-<text x="335.8" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Red messages</text>
-<text x="335.8" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">are normal</text>
+<text x="335.8" y="378" font-size="12" fill="#d97706" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
+<text x="335.8" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Errors and timeouts</text>
+<text x="335.8" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">are expected</text>
 <circle cx="538.6" cy="130" r="11" fill="#2563eb" stroke="#fff" stroke-width="3"/>
 <text x="538.6" y="170" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">17 min</text>
 <rect x="445.6" y="186" width="186" height="286" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="538.6" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Restarts</text>
-<text x="538.6" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">From now on it</text>
-<text x="538.6" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">runs from its</text>
-<text x="538.6" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">own disk.</text>
+<text x="538.6" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Reboot</text>
+<text x="538.6" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Continues from the</text>
+<text x="538.6" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">internal disk.</text>
 <path d="M461.6 350H615.6" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="538.6" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
+<text x="538.6" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
 <text x="538.6" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">No answer for</text>
 <text x="538.6" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">a few minutes</text>
 <circle cx="741.4000000000001" cy="130" r="11" fill="#2563eb" stroke="#fff" stroke-width="3"/>
 <text x="741.4000000000001" y="170" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">24 min</text>
 <rect x="648.4000000000001" y="186" width="186" height="286" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="741.4000000000001" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Adds helpers</text>
-<text x="741.4000000000001" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Installs one helper</text>
-<text x="741.4000000000001" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">per service: storage,</text>
-<text x="741.4000000000001" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">GPU, Kafka, ...</text>
+<text x="741.4000000000001" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Operators</text>
+<text x="741.4000000000001" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Installed from the</text>
+<text x="741.4000000000001" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">built-in registry.</text>
 <path d="M664.4000000000001 350H818.4000000000001" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="741.4000000000001" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
-<text x="741.4000000000001" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Web page may</text>
-<text x="741.4000000000001" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">not open yet</text>
+<text x="741.4000000000001" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
+<text x="741.4000000000001" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Console may not</text>
+<text x="741.4000000000001" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">be available yet</text>
 <circle cx="944.2" cy="130" r="11" fill="#2563eb" stroke="#fff" stroke-width="3"/>
 <text x="944.2" y="170" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">36 min</text>
 <rect x="851.2" y="186" width="186" height="286" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="944.2" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Starts services</text>
-<text x="944.2" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Prepares the data</text>
-<text x="944.2" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">disk, then starts</text>
-<text x="944.2" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Kafka, Postgres,</text>
-<text x="944.2" y="309" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Redis and NGINX.</text>
+<text x="944.2" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Services</text>
+<text x="944.2" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Storage, Kafka,</text>
+<text x="944.2" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">PostgreSQL, Redis</text>
+<text x="944.2" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">and NGINX start.</text>
 <path d="M867.2 350H1021.2" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="944.2" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
-<text x="944.2" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Services appear</text>
+<text x="944.2" y="378" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
+<text x="944.2" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Pods start</text>
 <text x="944.2" y="425" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">one by one</text>
 <circle cx="1147.0" cy="130" r="11" fill="#16a34a" stroke="#fff" stroke-width="3"/>
 <text x="1147.0" y="170" font-size="20" fill="#16a34a" font-weight="bold" text-anchor="middle">41 min</text>
 <rect x="1054.0" y="186" width="186" height="286" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
 <text x="1147.0" y="216" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">Ready</text>
-<text x="1147.0" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Everything runs.</text>
-<text x="1147.0" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Stick can come out.</text>
-<text x="1147.0" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">GPU may need about</text>
-<text x="1147.0" y="309" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">10 minutes more.</text>
+<text x="1147.0" y="246" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">Cluster available.</text>
+<text x="1147.0" y="267" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">The GPU driver can</text>
+<text x="1147.0" y="288" font-size="15" fill="#334155" font-weight="normal" text-anchor="middle">take 10 more minutes.</text>
 <path d="M1070.0 350H1224.0" stroke="#16a34a" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="1147.0" y="378" font-size="12" fill="#16a34a" font-weight="bold" text-anchor="middle">WHAT YOU SEE</text>
-<text x="1147.0" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">You can log in</text>
+<text x="1147.0" y="378" font-size="12" fill="#16a34a" font-weight="bold" text-anchor="middle">VISIBLE STATE</text>
+<text x="1147.0" y="404" font-size="15" fill="#0f172a" font-weight="normal" text-anchor="middle">Console login</text>
 <circle cx="49" cy="515" r="8" fill="#d97706"/>
-<text x="66" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Runs from the stick: do NOT remove it</text>
+<text x="66" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Running from the ISO: keep it connected</text>
 <circle cx="454.6" cy="515" r="8" fill="#2563eb"/>
-<text x="471.6" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Runs from its own disk: leave the stick in anyway</text>
+<text x="471.6" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Running from the internal disk</text>
 <circle cx="1063" cy="515" r="8" fill="#16a34a"/>
-<text x="1080" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Finished</text>
+<text x="1080" y="520" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="start">Available</text>
 </svg>

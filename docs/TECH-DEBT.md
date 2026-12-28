@@ -6,7 +6,7 @@ without a separate mirror registry. It is **not** ready for production. This pag
 *Certificate dates and cluster state were read from a test cluster on AWS, one day old, on 27 December 2026.
 Items marked (untested) come from documentation or experience and were not tried on this setup.*
 
-## The five that will hurt first
+## Top five
 
 1. **Switching the server off can lock it out**, from about one day after a new install, or about 30 days later on.
    It is recoverable. [See below](#certificates-and-switching-the-server-off).

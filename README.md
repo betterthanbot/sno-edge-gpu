@@ -7,8 +7,8 @@ NGINX. Demo/POC only.
 It uses Red Hat's [openshift-appliance](https://github.com/openshift/appliance) builder: every image
 goes on the ISO, and the node runs its own registry. No DHCP, DNS or internet is needed at the edge.
 
-**New here?** Start with [the big picture](docs/ARCHITECTURE.md) or the [quick start](docs/QUICKSTART.md).
-[How it works](docs/HOW-IT-WORKS.md) explains every file. Step-by-step guides: [install it](docs/INSTALL.md), or
+**Documentation:** [architecture overview](docs/ARCHITECTURE.md), [quick start](docs/QUICKSTART.md),
+[reference](docs/HOW-IT-WORKS.md). Step-by-step guides: [install it](docs/INSTALL.md), or
 [change the operators and build the ISO](docs/CHANGE-AND-BUILD-ISO.md).
 Read the [known limits and tech debt](docs/TECH-DEBT.md) before you rely on it or switch it off for long.
 
