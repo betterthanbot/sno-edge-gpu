@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A program that would come from the internet is taken from the library on the server instead">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1280" height="400" fill="#ffffff"/>
+<text x="40" y="48" font-size="28" fill="#0f172a" font-weight="bold" text-anchor="start">How the server finds its software without internet</text>
+<rect x="40" y="100" width="250" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+<text x="165.0" y="134" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">1  A service starts</text>
+<text x="165.0" y="162" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">It needs a program made</text>
+<text x="165.0" y="184" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">by Red Hat</text>
+<rect x="350" y="100" width="250" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+<text x="475.0" y="134" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">2  Check the list</text>
+<text x="475.0" y="162" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">Where should I get it?</text>
+<text x="475.0" y="184" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">&quot;Use our own library&quot;</text>
+<rect x="660" y="100" width="250" height="110" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+<text x="785.0" y="134" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">3  Own library</text>
+<text x="785.0" y="162" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">on the server's own disk,</text>
+<text x="785.0" y="184" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">copied from the stick</text>
+<rect x="970" y="100" width="270" height="110" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+<text x="1105.0" y="134" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">4  It runs</text>
+<text x="1105.0" y="162" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">Nothing was downloaded</text>
+<text x="1105.0" y="184" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">from the internet</text>
+<path d="M290 155H347" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)" />
+<path d="M600 155H657" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)" />
+<path d="M910 155H967" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)" />
+<rect x="660" y="280" width="250" height="84" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="785.0" y="314" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="middle">The internet</text>
+<text x="785.0" y="342" font-size="16" fill="#475569" font-weight="normal" text-anchor="middle">not connected, not needed</text>
+<path d="M475 210V322H657" stroke="#94a3b8" stroke-width="3" fill="none" stroke-dasharray="7 6"/><path d="M556 311l22 22M578 311l-22 22" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+</svg>

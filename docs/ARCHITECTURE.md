@@ -32,17 +32,7 @@ Every program on the server has a label that says where it was made, for example
 server carries a list that says: **"whenever something points to that website, look in our own library instead."**
 The library is on the server's own disk, copied from the stick.
 
-```mermaid
-flowchart LR
-    A["A service needs<br/>a program"] --> B["Its label says:<br/>get it from Red Hat"]
-    B --> C{"The server checks<br/>its redirect list"}
-    C -->|"Use our own copy"| D[("Library on the<br/>server's own disk")]
-    D --> E["The program starts"]
-    C -.->|"Never works here:<br/>no connection"| F["Internet"]
-    style D fill:#fef9c3,stroke:#ca8a04,color:#0f172a
-    style E fill:#dcfce7,stroke:#16a34a,color:#0f172a
-    style F fill:#f1f5f9,stroke:#94a3b8,color:#64748b
-```
+![A program that would come from the internet is taken from the library on the server instead](images/offline.svg)
 
 Because the library stays on the server, it also works after a restart and after the stick is gone.
 
