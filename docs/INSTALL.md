@@ -6,6 +6,8 @@ This turns one empty server into a working OpenShift, **without internet**. You 
 
 > **Warning: this erases the server.** Unplug every disk you want to keep.
 
+**Windows laptop?** Use the [Windows guide](WINDOWS.md). **More than one server?** Read [Many servers](MANY-SERVERS.md) first.
+
 *Tested on AWS, including with one NVIDIA T4 card. Not yet tested on a baremetal server or workstation.*
 
 ## 1. Get these things
@@ -173,6 +175,9 @@ Red messages and timeouts on the screen are normal during this time.
 Go and do something else for an hour or two.
 
 ## 7. Connect your laptop
+
+Always give the laptop a **fixed (static) IP address** here. On a direct cable there is no router to hand one out. If the
+server is on an office network instead, ask the network team for a second fixed address for your laptop.
 
 1. Turn off Wi-Fi. Give the cable connection a fixed address:
    - **Windows:** Settings > Network > Ethernet > IP assignment > Edit > Manual > IPv4

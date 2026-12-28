@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Build with internet, carry on a USB stick, install and run without internet">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1280" height="760" fill="#ffffff"/>
+<text x="40" y="48" font-size="28" fill="#0f172a" font-weight="bold" text-anchor="start">One USB stick turns an empty server into a working platform</text>
+<text x="40" y="78" font-size="17" fill="#475569" font-weight="normal" text-anchor="start">Everything is packed while there is internet. Nothing is downloaded where the server stands.</text>
+<rect x="40" y="104" width="390" height="540" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="3" />
+<rect x="470" y="104" width="220" height="540" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="3" />
+<rect x="730" y="104" width="510" height="540" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="3" />
+<text x="60" y="140" font-size="22" fill="#1d4ed8" font-weight="bold" text-anchor="start">1  PACK</text>
+<text x="410" y="140" font-size="15" fill="#1d4ed8" font-weight="bold" text-anchor="end">internet needed</text>
+<text x="490" y="140" font-size="22" fill="#b45309" font-weight="bold" text-anchor="start">2  CARRY</text>
+<text x="750" y="140" font-size="22" fill="#15803d" font-weight="bold" text-anchor="start">3  INSTALL AND RUN</text>
+<text x="1220" y="140" font-size="15" fill="#15803d" font-weight="bold" text-anchor="end">NO internet</text>
+<rect x="65" y="165" width="340" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="235.0" y="193" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">Software makers</text>
+<text x="235.0" y="217" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">Red Hat, NVIDIA, NGINX, Postgres</text>
+<text x="235.0" y="238" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">(their online download sites)</text>
+<path d="M235 265L235 297" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="65" y="302" width="340" height="122" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="235.0" y="330" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">The builder, on a laptop</text>
+<text x="235.0" y="354" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">downloads every program once</text>
+<text x="235.0" y="375" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">adds your settings: address, password</text>
+<text x="235.0" y="396" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">packs it all into one file</text>
+<path d="M235 424L235 456" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="65" y="461" width="340" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="235.0" y="489" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">One installer file (the "ISO")</text>
+<text x="235.0" y="513" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">38 GB: system, programs, settings</text>
+<text x="235.0" y="534" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">about 1 hour on fast internet</text>
+<text x="235" y="598" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">You run one command:</text>
+<text x="235" y="622" font-size="18" fill="#1d4ed8" font-weight="bold" text-anchor="middle">make iso</text>
+<path d="M405 511L492 511" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="497" y="461" width="166" height="100" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+<text x="580.0" y="489" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">USB stick</text>
+<text x="580.0" y="513" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">64 GB</text>
+<text x="580.0" y="534" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">carried by hand</text>
+<text x="580" y="240" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">No cable or link</text>
+<text x="580" y="262" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">between the two sides.</text>
+<text x="580" y="296" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">The stick is the only</text>
+<text x="580" y="318" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">thing that crosses.</text>
+<path d="M663 511L752 511" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="757" y="461" width="220" height="100" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+<text x="867.0" y="489" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">Server starts from it</text>
+<text x="867.0" y="513" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">installs by itself</text>
+<text x="867.0" y="534" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">41 min in our cloud test</text>
+<path d="M867 461L867 429" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="757" y="165" width="458" height="260" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+<text x="986" y="193" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">The server, now on its own</text>
+<rect x="775" y="209" width="100" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="825.0" y="232.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">Kafka</text>
+<rect x="882" y="209" width="100" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="932.0" y="232.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">Postgres</text>
+<rect x="989" y="209" width="100" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="1039.0" y="232.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">Redis</text>
+<rect x="1096" y="209" width="100" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="1146.0" y="232.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">NGINX</text>
+<rect x="775" y="255" width="207" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="878.5" y="278.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">Graphics card (GPU)</text>
+<rect x="989" y="255" width="207" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+<text x="1092.5" y="278.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">Storage</text>
+<rect x="775" y="301" width="421" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
+<text x="985.5" y="324.0" font-size="14.5" fill="#0f172a" font-weight="normal" text-anchor="middle">OpenShift: starts, watches and restarts all of this</text>
+<rect x="775" y="349" width="421" height="60" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" />
+<text x="985" y="374" font-size="15" fill="#0f172a" font-weight="bold" text-anchor="middle">Its own software library, copied from the stick</text>
+<text x="985" y="396" font-size="14" fill="#475569" font-weight="normal" text-anchor="middle">the server never needs to ask the internet</text>
+<rect x="1000" y="461" width="215" height="100" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+<text x="1107.5" y="489" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="middle">Your laptop</text>
+<text x="1107.5" y="513" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">one network cable</text>
+<text x="1107.5" y="534" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="middle">opens the web page</text>
+<path d="M1107 461L1107 429" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="986" y="598" font-size="15" fill="#475569" font-weight="normal" text-anchor="middle">Remove the stick when it is finished.</text>
+<text x="986" y="622" font-size="15" fill="#15803d" font-weight="bold" text-anchor="middle">The server keeps working on its own.</text>
+<circle cx="52" cy="690" r="9" fill="#2563eb"/>
+<text x="70" y="696" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="start">Before the visit</text>
+<text x="70" y="720" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">done once, in the office</text>
+<circle cx="482" cy="690" r="9" fill="#d97706"/>
+<text x="500" y="696" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="start">On the way</text>
+<text x="500" y="720" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">no computer work</text>
+<circle cx="742" cy="690" r="9" fill="#16a34a"/>
+<text x="760" y="696" font-size="17" fill="#0f172a" font-weight="bold" text-anchor="start">On site</text>
+<text x="760" y="720" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">plug in, start, wait, open</text>
+</svg>
